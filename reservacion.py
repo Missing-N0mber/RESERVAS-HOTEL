@@ -1,8 +1,8 @@
-# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva,Ronaldo Lionel Marin Herrera, Jordi José Tumbaco Orrala
+# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva,Ronaldo Lionel Marin Herrera
+# Jordi José Tumbaco Orrala
 # Reservas de Hotel - Clase Reserva
 
 from datetime import date
-
 
 class Reserva:
     def __init__(self, codigo: str, cliente, empleado, habitacion,
