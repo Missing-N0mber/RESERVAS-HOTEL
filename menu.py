@@ -1,15 +1,14 @@
-# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva, Ronaldo Lionel Marin Herrera, Jordi José Tumbaco Orrala
+# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva, Ronaldo Lionel Marin Herrera
+# Jordi José Tumbaco Orrala
 # Reservas de Hotel - Menú para registrar habitaciones, personas y reservas
 
 from datetime import date
-
 from cliente import Cliente
 from empleado import Recepcionista, Camarero
 from habitacion_doble import HabitacionDoble
 from habitacion_individual import HabitacionIndividual
 from hotel import Hotel
 from suite import Suite
-
 
 def registrar_habitacion(hotel):
     tipos = {"1": HabitacionIndividual, "2": HabitacionDoble, "3": Suite}
@@ -25,13 +24,11 @@ def registrar_habitacion(hotel):
     hotel.registrar_habitacion(habitacion)
     print("Registrada:", habitacion)
 
-
 def pedir_datos_persona():
     cedula = input("Cédula (10 dígitos): ")
     nombre = input("Nombre: ")
     email = input("Email: ")
     return cedula, nombre, email
-
 
 def registrar_cliente(hotel):
     id_cliente = input("ID del cliente: ")
@@ -41,7 +38,6 @@ def registrar_cliente(hotel):
     cliente = Cliente(id_cliente, cedula, nombre, email, telefono, dias)
     hotel.registrar_cliente(cliente)
     print("Registrado:", cliente)
-
 
 def registrar_empleado(hotel):
     tipos = {"1": Recepcionista, "2": Camarero}
@@ -54,14 +50,12 @@ def registrar_empleado(hotel):
     hotel.registrar_empleado(empleado)
     print("Registrado:", empleado)
 
-
 def crear_reserva(hotel):
     cliente = input("Cédula del cliente: ")
     empleado = input("Cédula del empleado: ")
     numero = int(input("Número de habitación: "))
     ingreso = date.fromisoformat(input("Fecha de ingreso (AAAA-MM-DD): "))
     print(hotel.reservar(cliente, empleado, numero, ingreso))
-
 
 def mostrar_todo(hotel):
     elementos = hotel.habitaciones + hotel.clientes + hotel.empleados + hotel.reservas
@@ -70,18 +64,15 @@ def mostrar_todo(hotel):
     for elemento in elementos:
         print(elemento)
 
-
 def cancelar_reserva(hotel):
     reserva = hotel.buscar_reserva(input("Código de reserva: ").upper())
     reserva.cancelar()
     print(reserva)
 
-
 def finalizar_reserva(hotel):
     reserva = hotel.buscar_reserva(input("Código de reserva: ").upper())
     reserva.finalizar()
     print(reserva)
-
 
 if __name__ == "__main__":
     hotel = Hotel("Hotel Pacífico")
