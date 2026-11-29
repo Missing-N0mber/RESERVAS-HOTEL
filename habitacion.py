@@ -1,6 +1,6 @@
-# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva, Ronaldo Lionel Marin Herrera, Jordi José Tumbaco Orrala
+# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva, Ronaldo Lionel Marin Herrera
+# Jordi José Tumbaco Orrala
 # Reservas de Hotel - Clase base Habitacion
-
 
 class Habitacion:
     def __init__(self, numero: int, tarifa: float):
@@ -25,7 +25,7 @@ class Habitacion:
 
     def tipo(self) -> str:
         return "Habitación"
-        
+
     def calcular_costo(self, noches: int) -> float:
         if noches <= 0:
             raise ValueError("Las noches deben ser mayores a cero.")
