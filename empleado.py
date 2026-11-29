@@ -1,13 +1,14 @@
-# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva,Ronaldo Lionel Marin Herrera, Jordi José Tumbaco Orrala
+# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva,Ronaldo Lionel Marin Herrera
+# Jordi José Tumbaco Orrala
 # Reservas de Hotel - Clase Empleado, Recepcionista
 
-
 class Empleado:
-    def __init__(self, nombre: str, sueldo: float):
+    def __init__(self, cedula: str,nombre: str, email: str, sueldo: float):
         if len(cedula) != 10 or not cedula.isdigit():
             raise ValueError("La cédula debe tener 10 dígitos.")
         self.__cedula = cedula
-        self.nombre = nombre   
+        self.nombre = nombre
+        self.email= email
         self.sueldo = sueldo
 
     @property
@@ -53,3 +54,16 @@ class Recepcionista(Empleado):
 
     def rol(self) -> str:
         return "Recepcionista"
+
+
+class Camarero(Empleado):
+    def __init__(self, cedula: str, nombre: str, email: str,
+                 sueldo: float | int, propinas: float | int = 0):
+        super().__init__(cedula, nombre, email, sueldo)
+        self.propinas = propinas
+
+    def calcular_pago(self) -> float | int:
+        return self.sueldo + self.propinas
+
+    def rol(self) -> str:
+        return "Camarero"
