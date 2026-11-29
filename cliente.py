@@ -1,6 +1,6 @@
-# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva,Ronaldo Lionel Marin Herrera, Jordi José Tumbaco Orrala
+# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva,Ronaldo Lionel Marin Herrera
+# Jordi José Tumbaco Orrala
 # Reservas de Hotel - Clase Cliente
-
 
 class Cliente:
     def __init__(self, id_cliente: str, cedula: str, nombre: str, email: str,
@@ -15,6 +15,7 @@ class Cliente:
         self.__id_cliente = id_cliente.strip()
         self.telefono = telefono
         self.dias_estadia = dias_estadia
+        self.__total_gastado=0.0
 
     @property
     def cedula(self) -> str:
@@ -70,6 +71,15 @@ class Cliente:
 
     def rol(self) -> str:
         return "Cliente"
+
+    @property
+    def total_gastado(self) -> float:
+        return self.__total_gastado
+
+    def acumular(self, monto: float | int) -> float:
+        self.__total_gastado += monto
+        return self.__total_gastado
+
 
     def __str__(self) -> str:
         return (f"{self.rol()}: {self.nombre} - Cédula: {self.cedula} - Email: {self.email}"
