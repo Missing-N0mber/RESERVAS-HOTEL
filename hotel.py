@@ -1,18 +1,17 @@
-# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva, Ronaldo Lionel Marin Herrera, Jordi José Tumbaco Orrala
+# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva, Ronaldo Lionel Marin Herrera
+# Jordi José Tumbaco Orrala
 # Reservas de Hotel - Clase Hotel
 
 from datetime import date, timedelta
-
 from reserva import Reserva
-
 
 class Hotel:
     def __init__(self, nombre: str):
         self.nombre = nombre
-        self.__habitaciones = {}    
-        self.__clientes = {}        
-        self.__empleados = {}     
-        self.__reservas = {}        
+        self.__habitaciones = {}
+        self.__clientes = {}
+        self.__empleados = {}
+        self.__reservas = {}
 
     @property
     def nombre(self) -> str:
@@ -77,7 +76,7 @@ class Hotel:
         codigo = f"R{len(self.__reservas) + 1:03d}"
         nueva = Reserva(codigo, self.__clientes[cedula_cliente],
                         self.__empleados[cedula_empleado],
-                        self.__habitaciones[numero], fecha_ingreso)
+                        self.__habitaciones[numero], fecha_ingreso, fecha_salida)
         self.__reservas[codigo] = nueva
         return nueva
 
