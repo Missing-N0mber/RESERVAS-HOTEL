@@ -1,8 +1,8 @@
-# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva, Ronaldo Lionel Marin Herrera, Jordi José Tumbaco Orrala
+# Integrantes del grupo: Amanda Nicole Bonilla Loor, Anahi Odalys Genin Calva, Ronaldo Lionel Marin Herrera
+# Jordi José Tumbaco Orrala
 # Reservas de Hotel - Clase Suite
 
 from habitacion import Habitacion
-
 
 class Suite(Habitacion):
 
@@ -12,5 +12,8 @@ class Suite(Habitacion):
     def tipo(self) -> str:
         return "Suite"
 
+    def servicios(self) -> list:
+        return ["Wi-Fi", "TV", "Jacuzzi", "Minibar", "Sala de estar"]
+
     def calcular_costo(self, noches: int) -> float:
-        return super().calcular_costo(noches) 
+        return super().calcular_costo(noches)
